@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.core.cache import cache
 from django.db import connection
 from django.db.models import Sum
-from django.test import TransactionTestCase
+from django.test import TransactionTestCase, skipUnlessDBFeature
 from rest_framework.exceptions import ValidationError
 from rest_framework.test import APIClient, APITestCase
 
@@ -175,6 +175,7 @@ class StockTests(BaseTest):
         self.assertEqual(self.move("ADJUSTMENT", 1).status_code, 400)
 
 
+@skipUnlessDBFeature("has_select_for_update")  # needs PostgreSQL
 class ConcurrencyTests(TransactionTestCase):
     """Two sales at the same moment must not both take the last items."""
 

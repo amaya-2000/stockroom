@@ -1,5 +1,18 @@
 # Study guide (read this before the interview)
 
+## One-day study plan
+| Time | Do | You can now explain |
+|---|---|---|
+| 1 hour | Run the app, try every page, log in as each role | What the project does |
+| 1 hour | `models.py` and section 4 | The data |
+| 2 hours | `stock_logic.py`, then section 8 | How stock changes |
+| 1.5 hours | `views.py`, `urls.py`, `permissions.py`, section 7 | API and security |
+| 1 hour | `serializers.py`, section 6 | Input checking and login |
+| 1.5 hours | `api.js`, `App.jsx`, `pages/Products.jsx` | How React calls Django |
+| 1 hour | Section 10, out loud | Interview answers |
+
+The other pages work the same way as Products, so skim them.
+
 ## 1. The project in one paragraph
 Many companies use one website to track their stock. Each company signs up and sees only its own
 users, warehouses, products and movements. Stock is never typed in directly. You record a

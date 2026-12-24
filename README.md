@@ -2,6 +2,11 @@
 
 Django REST Framework + PostgreSQL + React (Vite).
 
+## Quickest way (SQLite, only Python and Node needed)
+Keep `USE_SQLITE=1` in `.env` and follow "Run without Docker". PostgreSQL is the intended database:
+set `USE_SQLITE=0` to use it. On SQLite, row locking does not exist, so the parallel-sales test is
+skipped.
+
 ## Run with Docker
 ```bash
 cp .env.example .env        # then edit SECRET_KEY and POSTGRES_PASSWORD
@@ -11,7 +16,7 @@ docker compose up --build
 - API docs: http://localhost:8000/api/docs/
 
 ## Run without Docker
-Needs Python 3.12+, Node 22+ and PostgreSQL. The database user needs `CREATEDB` (for tests).
+Needs Python 3.10+ and Node 22.12+. With `USE_SQLITE=0` also PostgreSQL (the user needs `CREATEDB`).
 ```bash
 cp .env.example .env
 cd backend
